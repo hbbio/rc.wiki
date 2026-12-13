@@ -1,6 +1,6 @@
 # Rust Commander wiki
 
-Rust Commander (`rc`) is a terminal file manager built in Rust with Midnight Commander-style navigation and keybindings. This guide covers installation, everyday workflows, configuration, and development for version 0.3.1.
+Rust Commander (`rc`) is a terminal file manager built in Rust with Midnight Commander-style navigation and keybindings. This guide covers installation, everyday workflows, configuration, and development for [version 0.4.0](https://github.com/hbbio/rc/releases/tag/v0.4.0).
 
 See the [repository](https://github.com/hbbio/rc) for source code, the [changelog](https://github.com/hbbio/rc/blob/main/CHANGELOG.md) for release history, and the [roadmap](https://github.com/hbbio/rc/blob/main/ROADMAP.md) for planned work.
 
@@ -19,14 +19,15 @@ See the [repository](https://github.com/hbbio/rc) for source code, the [changelo
 
 ## Install and launch
 
-Install with Rust 1.88.0 or later:
+Use Rust 1.100 or later and an ANSI-compatible terminal. To install or upgrade from [crates.io](https://crates.io/crates/rust-commander/0.4.0), run the following commands.
 
 ```sh
-cargo install rust-commander --version 0.3.1 --locked
+cargo install rust-commander --version 0.4.0 --locked
+rc --version
 rc
 ```
 
-The package name is `rust-commander`; the executable name is `rc`. Use a terminal with ANSI support.
+The `rust-commander` package installs the `rc` executable. Check that `rc --version` prints `rc 0.4.0`.
 
 Common launch options:
 
@@ -36,10 +37,10 @@ rc --skin modarin256
 rc --skin julia256 --skin-dir /path/to/mc/skins
 ```
 
-To run a source checkout:
+To run the same release from source, check out its tag.
 
 ```sh
-git clone https://github.com/hbbio/rc.git
+git clone --branch v0.4.0 https://github.com/hbbio/rc.git
 cd rc
 cargo run -p rust-commander --locked
 ```
@@ -281,7 +282,7 @@ The **Command** menu opens the effective extension, user-menu, and highlighting 
 
 ## Develop and contribute
 
-The workspace separates responsibilities as follows:
+For development, work from `main`. If you cloned the release tag above, run `git switch main` first.
 
 | Directory | Responsibility |
 | --- | --- |
@@ -290,6 +291,8 @@ The workspace separates responsibilities as follows:
 | `crates/platform` | Platform-specific terminal and process integration |
 | `crates/shell` | Shell selection, completion, cancellation, Unix PTY transport |
 | `crates/ui` | Ratatui rendering and skins |
+
+If your application uses [`rust-commander-ui`](https://crates.io/crates/rust-commander-ui/0.4.0), upgrade Ratatui from 0.28 to 0.30 when moving to 0.4.0. The `rc_ui::render` function now takes a Ratatui 0.30 `Frame`.
 
 [`vfs.rs`](https://github.com/hbbio/rc/blob/main/crates/core/src/vfs.rs) separates local, archive, and mounted identities and provides shared cancelable reads. Only local identities expose native filesystem paths. Archive backends provide metadata/member readers, while compression readers provide indexed seeking. Use these boundaries when extending formats or backends.
 
